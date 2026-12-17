@@ -1,0 +1,6 @@
+{
+  "name": "Chronicle 25–26",
+  "description": "An editorial retrospective of shared milestones, field notes, and photographs from January 2025 through December 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
