@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #061124;
+  --color-limestone: #0B1C38;
+  --color-parchment: #12284D;
+  --color-hairline: #1E3B6E;
+  --color-ink: #EEF5FF;
+  --color-ink-muted: #9DB8DE;
+  --color-lapis: #2563EB;
+  --color-lapis-hover: #3B82F6;
+  --color-azure: #6DB5FF;
+  --color-on-accent: #F4F8FD;
+  --color-backdrop: #020814;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #061124;
+    color: #EEF5FF;
+    letter-spacing: 0.005em;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #2563EB;
+    color: #F4F8FD;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flame-breathe {
+  0%,
+  100% {
+    transform: scale(1.03) translateY(0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.08) translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(8px, -110px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-flame-breathe {
+  animation: flame-breathe 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-ember-rise {
+  animation: ember-rise 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.timeline-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2563eb #0b1c38;
+}
+
+.timeline-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.timeline-scrollbar::-webkit-scrollbar-track {
+  background: #0b1c38;
+  border-radius: 2px;
+}
+
+.timeline-scrollbar::-webkit-scrollbar-thumb {
+  background: #1e3b6e;
+  border-radius: 2px;
+}
+
+.timeline-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
