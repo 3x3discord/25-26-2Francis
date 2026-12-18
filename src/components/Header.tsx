@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
-import { DownloadPhotosButton } from './DownloadPhotosButton';
+import { Menu, X } from 'lucide-react';
 
 export type NavTabId =
   | 'home'
@@ -90,18 +89,6 @@ export function Header({
 
         {/* Zone 3: Actions (+ mobile menu trigger on <lg) */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <DownloadPhotosButton />
-
-          <a
-            href="/project-code.zip"
-            download="chronicle-25-26.zip"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-ink bg-limestone/80 hover:bg-limestone border border-hairline transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lapis"
-            title="Download full project code as ZIP"
-          >
-            <Download className="w-3.5 h-3.5 text-azure" />
-            <span>Code ZIP</span>
-          </a>
-
           <button
             type="button"
             onClick={onOpenAddMemory}
@@ -151,17 +138,6 @@ export function Header({
               </button>
             );
           })}
-          <div className="col-span-2 mt-2 flex flex-col gap-2">
-            <DownloadPhotosButton className="w-full justify-center" />
-            <a
-              href="/project-code.zip"
-              download="chronicle-25-26.zip"
-              className="w-full px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-medium rounded-sm border border-hairline bg-limestone/60 hover:bg-limestone text-ink transition-colors"
-            >
-              <Download className="w-4 h-4 text-azure" />
-              <span>Download Project Code (.zip)</span>
-            </a>
-          </div>
         </nav>
       )}
     </header>
