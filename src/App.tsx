@@ -3,7 +3,6 @@ import { AddMemoryModal } from './components/AddMemoryModal';
 import { ChapterReaderModal } from './components/ChapterReaderModal';
 import { ChaptersDirectoryPage } from './components/ChaptersDirectoryPage';
 import { ChronologicalTimeline } from './components/ChronologicalTimeline';
-import { FloatingMediaBatchDownloader } from './components/FloatingMediaBatchDownloader';
 import { GallerySection } from './components/GallerySection';
 import { HallOfFamePage } from './components/HallOfFamePage';
 import { HallOfFameSection } from './components/HallOfFameSection';
@@ -859,7 +858,6 @@ export default function App() {
         onAddEvent={handleAddEvent}
       />
 
-      <FloatingMediaBatchDownloader />
     </div>
   );
 }
