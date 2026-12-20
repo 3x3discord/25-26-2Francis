@@ -70,11 +70,11 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
   {
     id: 'hof-psl-roll',
     category: 'Leadership',
-    era: '1 Apr 2026 · Peer Support',
+    era: '5 Feb 2026 · Peer Support',
     title: 'Peer Support Leaders (PSLs)',
     honorees: 'Ethan Chong Jin Quan · Zavier Lok Cho Rui',
     summary:
-      'Officially appointed on 1 April 2026 to champion peer well-being, look out for classmates, and support juniors across the school community.',
+      'Officially appointed on 5 February 2026 to champion peer well-being, look out for classmates, and support juniors across the school community.',
     chapterId: 'evt-2026-04-psl-appointment',
     chapterLabel: 'Chapter 26',
   },
