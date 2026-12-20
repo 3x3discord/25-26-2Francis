@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Calendar, Film, Images, X } from 'lucide-react';
 import { MONTHS_2025_2026, compareChronicleEvents } from '../data/events';
 import { ChronicleEvent, EventPhoto } from '../types/chronicle';
@@ -31,6 +31,8 @@ export function PlatesPage({
   const [activeMonthIndex, setActiveMonthIndex] = useState<number | null>(
     initialMonthIndex ?? null
   );
+  const [visibleCount, setVisibleCount] = useState(30);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const sortedEvents = useMemo(
     () => [...events].sort(compareChronicleEvents),
@@ -74,6 +76,32 @@ export function PlatesPage({
         : null,
     [activeMonthIndex]
   );
+
+  useEffect(() => {
+    setVisibleCount(30);
+  }, [yearFilter, activeMonthIndex]);
+
+  const visibleFrames = useMemo(
+    () => filteredFrames.slice(0, visibleCount),
+    [filteredFrames, visibleCount]
+  );
+  const hasMoreFrames = visibleCount < filteredFrames.length;
+
+  useEffect(() => {
+    if (!hasMoreFrames) return;
+    const node = loadMoreRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((prev) => Math.min(prev + 30, filteredFrames.length));
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMoreFrames, filteredFrames.length]);
 
   const handleSelectYear = (yr: 'all' | 2025 | 2026) => {
     setYearFilter(yr);
@@ -331,63 +359,78 @@ export function PlatesPage({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredFrames.map(({ event, photo }, idx) => {
-              const isWide = filteredFrames.length >= 4 && idx % 5 === 0;
-              const isVideo = isVideoPlate(photo.src, photo.mediaType);
-              return (
-                <figure
-                  key={`${event.id}-${photo.id}-${idx}`}
-                  className={`group flex flex-col [content-visibility:auto] [contain-intrinsic-size:auto_320px] ${
-                    isWide ? 'sm:col-span-2' : ''
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => onOpenPhoto(event, photo)}
-                    className="block w-full overflow-hidden rounded-sm border border-hairline bg-limestone cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lapis"
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleFrames.map(({ event, photo }, idx) => {
+                const isWide = filteredFrames.length >= 4 && idx % 5 === 0;
+                const isVideo = isVideoPlate(photo.src, photo.mediaType);
+                return (
+                  <figure
+                    key={`${event.id}-${photo.id}-${idx}`}
+                    className={`group flex flex-col [content-visibility:auto] [contain-intrinsic-size:auto_320px] ${
+                      isWide ? 'sm:col-span-2' : ''
+                    }`}
                   >
-                    <div
-                      className={`w-full overflow-hidden ${
-                        isWide ? 'aspect-[16/9]' : 'aspect-[4/3]'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => onOpenPhoto(event, photo)}
+                      className="block w-full overflow-hidden rounded-sm border border-hairline bg-limestone cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lapis"
                     >
-                      <ResilientImage
-                        src={photo.src}
-                        alt={photo.alt}
-                        mediaType={photo.mediaType}
-                        priority={idx < 3}
-                        className="group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                        fallbackTitle={event.title}
-                      />
-                    </div>
-                  </button>
-                  <figcaption className="mt-2.5 flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="font-serif italic text-sm text-ink line-clamp-1">
-                        {photo.caption}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => onOpenChapter(event)}
-                        className="mt-0.5 text-xs text-ink-muted hover:text-azure hover:underline underline-offset-4 cursor-pointer text-left truncate max-w-full"
+                      <div
+                        className={`w-full overflow-hidden ${
+                          isWide ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                        }`}
                       >
-                        {event.chapterNumber
-                          ? `Chapter ${event.chapterNumber} · ${event.title}`
-                          : event.title}
-                      </button>
-                    </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted shrink-0 tabular-nums">
-                      {isVideo && (
-                        <Film className="w-3 h-3 text-azure" strokeWidth={1.75} />
-                      )}
-                      <span>{event.displayDate}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
+                        <ResilientImage
+                          src={photo.src}
+                          alt={photo.alt}
+                          mediaType={photo.mediaType}
+                          priority={idx < 3}
+                          className="group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                          fallbackTitle={event.title}
+                        />
+                      </div>
+                    </button>
+                    <figcaption className="mt-2.5 flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <p className="font-serif italic text-sm text-ink line-clamp-1">
+                          {photo.caption}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => onOpenChapter(event)}
+                          className="mt-0.5 text-xs text-ink-muted hover:text-azure hover:underline underline-offset-4 cursor-pointer text-left truncate max-w-full"
+                        >
+                          {event.chapterNumber
+                            ? `Chapter ${event.chapterNumber} · ${event.title}`
+                            : event.title}
+                        </button>
+                      </div>
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted shrink-0 tabular-nums">
+                        {isVideo && (
+                          <Film className="w-3 h-3 text-azure" strokeWidth={1.75} />
+                        )}
+                        <span>{event.displayDate}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+            {hasMoreFrames && (
+              <div ref={loadMoreRef} className="mt-10 flex flex-col items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleCount((prev) => Math.min(prev + 30, filteredFrames.length))
+                  }
+                  className="px-5 py-2.5 text-xs font-medium text-ink bg-limestone hover:bg-parchment border border-hairline rounded-md transition-colors cursor-pointer"
+                >
+                  Load More Plates ({filteredFrames.length - visibleFrames.length} remaining)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>

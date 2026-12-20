@@ -1,9 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Film, ImageOff, Play, RotateCw } from 'lucide-react';
 
-const MAX_AUTO_RETRIES = 2;
-const RETRY_DELAYS_MS = [700, 1800];
-
 export function isVideoPlate(
   src: string,
   mediaType?: 'image' | 'video'
@@ -111,37 +108,18 @@ export function ResilientImage({
     }
   }, [resolvedImgSrc, isVideo, usePosterPreview]);
 
-  const scheduleRetryOrFail = (onFinalFail: () => void) => {
-    if (
-      retryCount < MAX_AUTO_RETRIES &&
-      src &&
-      !src.startsWith('data:') &&
-      !src.startsWith('blob:')
-    ) {
-      const delay = RETRY_DELAYS_MS[retryCount] ?? 1800;
-      if (retryTimerRef.current !== null) {
-        window.clearTimeout(retryTimerRef.current);
-      }
-      retryTimerRef.current = window.setTimeout(() => {
-        retryTimerRef.current = null;
-        setRetryCount((prev) => prev + 1);
-      }, delay);
-      return;
-    }
-    onFinalFail();
-  };
-
   const handleImageError = () => {
     if (usePosterPreview) {
       setPosterFailed(true);
       setRetryCount(0);
       return;
     }
-    scheduleRetryOrFail(() => setHasError(true));
+    // Avoid automatic cache-busting retry storms (which worsen 429 rate limits).
+    setHasError(true);
   };
 
   const handleVideoError = () => {
-    scheduleRetryOrFail(() => setHasError(true));
+    setHasError(true);
   };
 
   const handleManualRetry = (e: React.MouseEvent | React.KeyboardEvent) => {
@@ -213,7 +191,7 @@ export function ResilientImage({
         {!isLoaded && (
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#061124] animate-pulse"
+            className="absolute inset-0 bg-[#061124]"
           />
         )}
         <img
@@ -226,7 +204,7 @@ export function ResilientImage({
           referrerPolicy="no-referrer"
           onLoad={() => setIsLoaded(true)}
           onError={handleImageError}
-          className={`w-full h-full object-cover transition-opacity duration-300 ${
+          className={`w-full h-full object-cover transition-opacity duration-200 ease-out ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           } ${className}`}
         />
@@ -293,7 +271,7 @@ export function ResilientImage({
       {!isLoaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-parchment animate-pulse"
+          className="absolute inset-0 bg-parchment/70"
         />
       )}
       <img
@@ -306,7 +284,7 @@ export function ResilientImage({
         referrerPolicy="no-referrer"
         onLoad={() => setIsLoaded(true)}
         onError={handleImageError}
-        className={`w-full h-full object-cover transition-opacity duration-300 ${
+        className={`w-full h-full object-cover transition-opacity duration-200 ease-out ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         } ${className}`}
       />

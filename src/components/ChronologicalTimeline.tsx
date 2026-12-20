@@ -16,6 +16,62 @@ import { ResilientImage, isVideoPlate } from './ResilientImage';
 
 type TimelineOrientation = 'horizontal' | 'vertical';
 
+interface DeferredCardImageProps {
+  src: string;
+  alt: string;
+  mediaType?: 'image' | 'video';
+  fallbackTitle: string;
+  rootRef: React.RefObject<HTMLDivElement | null> | null;
+}
+
+function DeferredCardImage({
+  src,
+  alt,
+  mediaType,
+  fallbackTitle,
+  rootRef,
+}: DeferredCardImageProps) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  );
+
+  useEffect(() => {
+    if (shouldLoad) return;
+    const node = hostRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      {
+        root: rootRef?.current ?? null,
+        rootMargin: '220px 220px',
+      }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldLoad, rootRef]);
+
+  return (
+    <div ref={hostRef} className="w-full h-full bg-parchment/60">
+      {shouldLoad && (
+        <ResilientImage
+          src={src}
+          alt={alt}
+          mediaType={mediaType}
+          showVideoBadge={false}
+          fallbackTitle={fallbackTitle}
+          className="transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      )}
+    </div>
+  );
+}
+
 interface ChronologicalTimelineProps {
   events: ChronicleEvent[];
   bookmarkedIds: string[];
@@ -194,13 +250,12 @@ export function ChronologicalTimeline({
           compact ? 'h-36' : 'h-44 sm:h-48'
         }`}
       >
-        <ResilientImage
+        <DeferredCardImage
           src={lead.src}
           alt={lead.alt}
           mediaType={lead.mediaType}
-          showVideoBadge={false}
           fallbackTitle={evt.title}
-          className="transition-transform duration-300 group-hover:scale-[1.02]"
+          rootRef={orientation === 'horizontal' ? horizontalTrackRef : null}
         />
         {isVideo && (
           <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 bg-paper/85 border border-hairline font-mono text-[10px] uppercase tracking-wider text-ink">
@@ -654,7 +709,7 @@ export function ChronologicalTimeline({
                           return (
                             <article
                               key={evt.id}
-                              className={`group flex flex-col bg-limestone/85 border rounded-sm overflow-hidden transition-colors ${
+                              className={`group flex flex-col bg-limestone/85 border rounded-sm overflow-hidden transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_360px] ${
                                 isMonthActive
                                   ? 'border-azure/70'
                                   : 'border-hairline hover:border-azure/55'
