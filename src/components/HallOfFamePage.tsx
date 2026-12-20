@@ -79,14 +79,14 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
     chapterLabel: 'Chapter 26',
   },
   {
-    id: 'hof-lit-roll',
+    id: 'hof-cit-roll',
     category: 'Leadership',
-    era: '2025 – 2026 · Leaders in Tech',
-    title: 'Leaders in Tech (LiT) Cohort',
+    era: '2025 – 2026 · Councillors',
+    title: 'Councillor Cohort',
     honorees:
-      'Chua Hongxiang · Ethan James Lim · Tristan Tay · Zhang Haoyuan',
+      'Chua Hongxiang · Ethan James Lim · Zhang Haoyuan',
     summary:
-      'Supported class digital infrastructure, classroom presentations, and technical setups across assemblies, lessons, and class events.',
+      'Officially became Councillors and took stepping stones towards higher leadership positions after months of being a Leader-In-Training.',
   },
   {
     id: 'hof-subject-reps',
