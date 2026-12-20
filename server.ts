@@ -5,7 +5,6 @@ import http from 'http';
 import path from 'path';
 import express from 'express';
 import type { Request, Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 
 interface StoredPhoto {
   id: string;
@@ -223,6 +222,7 @@ async function startServer() {
         (m) => m.visibility !== 'private' || isOwnedByRequester(m, requester)
       );
       const sorted = [...visible].sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+      res.setHeader('Cache-Control', 'no-store');
       res.json({
         memories: sorted.map((m) => toPublicMemory(m, requester)),
       });
@@ -426,6 +426,9 @@ async function startServer() {
           etag: true,
           lastModified: true,
           acceptRanges: true,
+          setHeaders: (res) => {
+            res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+          },
         })
       );
       app.use('/assets/aistudio', (_req: Request, res: Response) => {
@@ -433,16 +436,36 @@ async function startServer() {
       });
     }
 
+    const srcAssetsDir = path.resolve(process.cwd(), 'src', 'assets');
+    if (fs.existsSync(srcAssetsDir)) {
+      app.use(
+        '/src/assets',
+        express.static(srcAssetsDir, {
+          maxAge: '1h',
+          etag: true,
+          lastModified: true,
+        })
+      );
+    }
+
     const disableHmr = process.env.DISABLE_HMR === 'true';
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
-        middlewareMode: true,
+        middlewareMode: { server: httpServer },
+        host: true,
+        port,
+        allowedHosts: true,
         ws: { server: httpServer },
         hmr: !disableHmr,
+        watch: disableHmr ? null : {},
       },
       appType: 'spa',
     });
     app.use(vite.middlewares);
+    httpServer.once('close', () => {
+      void vite.close();
+    });
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(distDir)) {
@@ -453,6 +476,9 @@ async function startServer() {
           etag: true,
           lastModified: true,
           acceptRanges: true,
+          setHeaders: (res) => {
+            res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+          },
         })
       );
       app.use('/assets/aistudio', (_req: Request, res: Response) => {
@@ -483,12 +509,16 @@ async function startServer() {
           },
         })
       );
-      app.get('/{*splat}', (_req: Request, res: Response) => {
+      app.get('*', (_req: Request, res: Response) => {
         res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(path.resolve(distDir, 'index.html'));
       });
     }
   }
+
+  // Align Node keep-alive timeouts above nginx's default 65s to prevent intermittent dropped proxy connections.
+  httpServer.keepAliveTimeout = 65000;
+  httpServer.headersTimeout = 66000;
 
   httpServer.listen(port, '0.0.0.0', () => {
     console.log(`Chronicle 25-26 server running on http://0.0.0.0:${port}`);
