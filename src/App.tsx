@@ -55,11 +55,6 @@ const SharedMemoriesPage = lazy(() =>
     default: m.SharedMemoriesPage,
   }))
 );
-const FloatingMediaBatchDownloader = lazy(() =>
-  import('./components/FloatingMediaBatchDownloader').then((m) => ({
-    default: m.FloatingMediaBatchDownloader,
-  }))
-);
 
 const STORAGE_KEYS = {
   userEvents: 'chronicle_25_26_user_events_v1',
@@ -912,9 +907,6 @@ export default function App() {
         </Suspense>
       )}
 
-      <Suspense fallback={null}>
-        <FloatingMediaBatchDownloader />
-      </Suspense>
     </div>
   );
 }
