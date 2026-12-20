@@ -1,22 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AddMemoryModal } from './components/AddMemoryModal';
-import { ChapterReaderModal } from './components/ChapterReaderModal';
-import { ChaptersDirectoryPage } from './components/ChaptersDirectoryPage';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { ChronologicalTimeline } from './components/ChronologicalTimeline';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { GallerySection } from './components/GallerySection';
-import { HallOfFamePage } from './components/HallOfFamePage';
 import { HallOfFameSection } from './components/HallOfFameSection';
 import { Header, NavTabId } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { LegacySection } from './components/LegacySection';
-import { LightboxItem, LightboxModal } from './components/LightboxModal';
-import { MembersPage } from './components/MembersPage';
-import { PlatesPage } from './components/PlatesPage';
-import { ReadingListPage } from './components/ReadingListPage';
-import {
-  SharedMemoriesHomeSection,
-  SharedMemoriesPage,
-} from './components/SharedMemoriesPage';
+import type { LightboxItem } from './components/LightboxModal';
+import { SharedMemoriesHomeSection } from './components/SharedMemoriesHomeSection';
 import { TeachersSection } from './components/TeachersSection';
 import { TimelineNav } from './components/TimelineNav';
 import { DEFAULT_EDITORS, isEditorEmail, normalizeEmail } from './config/editors';
@@ -30,6 +21,45 @@ import {
   MemberCategory,
   TimelineScope,
 } from './types/chronicle';
+
+const AddMemoryModal = lazy(() =>
+  import('./components/AddMemoryModal').then((m) => ({ default: m.AddMemoryModal }))
+);
+const ChapterReaderModal = lazy(() =>
+  import('./components/ChapterReaderModal').then((m) => ({
+    default: m.ChapterReaderModal,
+  }))
+);
+const ChaptersDirectoryPage = lazy(() =>
+  import('./components/ChaptersDirectoryPage').then((m) => ({
+    default: m.ChaptersDirectoryPage,
+  }))
+);
+const HallOfFamePage = lazy(() =>
+  import('./components/HallOfFamePage').then((m) => ({ default: m.HallOfFamePage }))
+);
+const LightboxModal = lazy(() =>
+  import('./components/LightboxModal').then((m) => ({ default: m.LightboxModal }))
+);
+const MembersPage = lazy(() =>
+  import('./components/MembersPage').then((m) => ({ default: m.MembersPage }))
+);
+const PlatesPage = lazy(() =>
+  import('./components/PlatesPage').then((m) => ({ default: m.PlatesPage }))
+);
+const ReadingListPage = lazy(() =>
+  import('./components/ReadingListPage').then((m) => ({ default: m.ReadingListPage }))
+);
+const SharedMemoriesPage = lazy(() =>
+  import('./components/SharedMemoriesPage').then((m) => ({
+    default: m.SharedMemoriesPage,
+  }))
+);
+const FloatingMediaBatchDownloader = lazy(() =>
+  import('./components/FloatingMediaBatchDownloader').then((m) => ({
+    default: m.FloatingMediaBatchDownloader,
+  }))
+);
 
 const STORAGE_KEYS = {
   userEvents: 'chronicle_25_26_user_events_v1',
@@ -173,8 +203,11 @@ export default function App() {
   const fetchSharedMemories = useCallback(async () => {
     setIsLoadingMemories(true);
     setMemoriesLoadError('');
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 4500);
     try {
       const response = await fetch('/api/memories', {
+        signal: controller.signal,
         headers: {
           'x-contributor-id': contributorId,
           'x-contributor-email': normalizeEmail(activeEmail),
@@ -196,9 +229,10 @@ export default function App() {
         }
       }
     } catch {
-      // Fall back gracefully to localStorage cache if backend isn't running
+      // Fall back gracefully to localStorage cache if backend isn't running or times out
       setMemoriesLoadError('');
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoadingMemories(false);
     }
   }, [contributorId, activeEmail]);
@@ -605,6 +639,14 @@ export default function App() {
       />
 
       <main className="flex-1">
+        <ErrorBoundary>
+        <Suspense
+          fallback={
+            <div className="max-w-6xl mx-auto px-6 py-24 text-center font-mono text-xs uppercase tracking-widest text-ink-muted">
+              Loading view…
+            </div>
+          }
+        >
         {viewMode === 'chapters' ? (
           <ChaptersDirectoryPage
             events={allEvents}
@@ -745,6 +787,8 @@ export default function App() {
             />
           </>
         )}
+        </Suspense>
+        </ErrorBoundary>
       </main>
 
       {/* Quiet Editorial Footer */}
@@ -820,44 +864,57 @@ export default function App() {
         </div>
       </footer>
 
-      <ChapterReaderModal
-        event={readerEvent}
-        allEvents={allEvents}
-        isAppreciated={readerEvent ? appreciatedIds.includes(readerEvent.id) : false}
-        appreciationCount={
-          readerEvent
-            ? readerEvent.initialAppreciations +
+      {readerEvent && (
+        <Suspense fallback={null}>
+          <ChapterReaderModal
+            event={readerEvent}
+            allEvents={allEvents}
+            isAppreciated={appreciatedIds.includes(readerEvent.id)}
+            appreciationCount={
+              readerEvent.initialAppreciations +
               (appreciatedIds.includes(readerEvent.id) ? 1 : 0)
-            : 0
-        }
-        isBookmarked={readerEvent ? bookmarkedIds.includes(readerEvent.id) : false}
-        notes={readerEvent ? notesMap[readerEvent.id] ?? [] : []}
-        onClose={() => setReaderEventId(null)}
-        onNavigateEvent={(evt) => setReaderEventId(evt.id)}
-        onToggleAppreciate={handleToggleAppreciate}
-        onToggleBookmark={handleToggleBookmark}
-        onAddNote={handleAddNote}
-        onOpenPhoto={handleOpenPhoto}
-      />
+            }
+            isBookmarked={bookmarkedIds.includes(readerEvent.id)}
+            notes={notesMap[readerEvent.id] ?? []}
+            onClose={() => setReaderEventId(null)}
+            onNavigateEvent={(evt) => setReaderEventId(evt.id)}
+            onToggleAppreciate={handleToggleAppreciate}
+            onToggleBookmark={handleToggleBookmark}
+            onAddNote={handleAddNote}
+            onOpenPhoto={handleOpenPhoto}
+          />
+        </Suspense>
+      )}
 
-      <LightboxModal
-        items={allLightboxItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
-        onOpenChapter={(evt) => setReaderEventId(evt.id)}
-      />
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <LightboxModal
+            items={allLightboxItems}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onChangeIndex={setLightboxIndex}
+            onOpenChapter={(evt) => setReaderEventId(evt.id)}
+          />
+        </Suspense>
+      )}
 
-      <AddMemoryModal
-        isOpen={isAddModalOpen}
-        nextChapterNumber={nextChapterNumber}
-        contributorId={contributorId}
-        defaultAuthorName={contributorName}
-        defaultAuthorEmail={activeEmail}
-        onClose={() => setIsAddModalOpen(false)}
-        onAddEvent={handleAddEvent}
-      />
+      {isAddModalOpen && (
+        <Suspense fallback={null}>
+          <AddMemoryModal
+            isOpen={isAddModalOpen}
+            nextChapterNumber={nextChapterNumber}
+            contributorId={contributorId}
+            defaultAuthorName={contributorName}
+            defaultAuthorEmail={activeEmail}
+            onClose={() => setIsAddModalOpen(false)}
+            onAddEvent={handleAddEvent}
+          />
+        </Suspense>
+      )}
 
+      <Suspense fallback={null}>
+        <FloatingMediaBatchDownloader />
+      </Suspense>
     </div>
   );
 }
