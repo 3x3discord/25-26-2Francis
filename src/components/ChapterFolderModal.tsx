@@ -61,6 +61,7 @@ export function ChapterFolderModal({
 
   if (!activeFolder) return null;
 
+  const folderVideos = activeFolder.videos ?? [];
   const totalPlates = chapters.reduce((sum, evt) => sum + evt.photos.length, 0);
 
   return (
@@ -86,7 +87,9 @@ export function ChapterFolderModal({
             <span className="truncate">{activeFolder.name}</span>
             <span aria-hidden="true" className="hidden sm:inline">/</span>
             <span className="hidden sm:inline shrink-0">
-              {chapters.length} {chapters.length === 1 ? 'Chapter' : 'Chapters'}
+              {folderVideos.length > 0 && chapters.length === 0
+                ? `${folderVideos.length} ${folderVideos.length === 1 ? 'Video' : 'Videos'}`
+                : `${chapters.length} ${chapters.length === 1 ? 'Chapter' : 'Chapters'}`}
             </span>
             {totalPlates > 0 && (
               <>
@@ -152,7 +155,9 @@ export function ChapterFolderModal({
                       isSelected ? 'text-on-accent/80' : 'text-ink-muted/75'
                     }`}
                   >
-                    ({folderChapters.length})
+                    ({folderChapters.length === 0 && (folder.videos?.length ?? 0) > 0
+                      ? folder.videos!.length
+                      : folderChapters.length})
                   </span>
                 </button>
               );
@@ -160,9 +165,45 @@ export function ChapterFolderModal({
           </div>
         </div>
 
-        {/* Matching Chapters List */}
-        <div className="px-6 sm:px-8 py-6">
-          {chapters.length === 0 ? (
+        {/* Standalone Folder Videos & Matching Chapters List */}
+        <div className="px-6 sm:px-8 py-6 space-y-8">
+          {folderVideos.length > 0 && (
+            <div className="space-y-6">
+              {folderVideos.map((video, idx) => (
+                <article
+                  key={video.id}
+                  className="bg-limestone/60 border border-hairline rounded-sm overflow-hidden"
+                >
+                  <div className="px-5 py-3.5 border-b border-hairline/80 flex items-center justify-between gap-3">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-ink">
+                      {video.title}
+                    </h3>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted tabular-nums shrink-0">
+                      Video {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div className="bg-black">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      src={video.src}
+                      className="w-full max-h-[65vh] object-contain"
+                    >
+                      Your browser does not support embedded video playback.
+                    </video>
+                  </div>
+                  {video.caption && (
+                    <p className="px-5 py-3 text-xs text-ink-muted leading-relaxed">
+                      {video.caption}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {chapters.length === 0 && folderVideos.length === 0 ? (
             <div className="py-12 text-center">
               <p className="font-serif text-2xl text-ink">
                 No chapters filed in this folder yet
@@ -171,7 +212,7 @@ export function ChapterFolderModal({
                 Shared memories mentioning {activeFolder.name} will automatically appear inside this folder.
               </p>
             </div>
-          ) : (
+          ) : chapters.length > 0 ? (
             <ol className="divide-y divide-hairline">
               {chapters.map((event) => {
                 const leadPhoto = event.photos[0];
@@ -264,7 +305,7 @@ export function ChapterFolderModal({
                 );
               })}
             </ol>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

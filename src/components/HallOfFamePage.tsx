@@ -10,7 +10,7 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import { MemberProfile } from '../types/chronicle';
+import { ChronicleEvent, MemberProfile } from '../types/chronicle';
 
 export type HallCategory =
   | 'all'
@@ -30,6 +30,9 @@ export interface HonourEntry {
   summary: string;
   chapterId?: string;
   chapterLabel?: string;
+  featuredPhotoSrc?: string;
+  featuredPhotoAlt?: string;
+  featuredPhotoClassName?: string;
 }
 
 export const HONOUR_ENTRIES: HonourEntry[] = [
@@ -43,6 +46,10 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'Elected in the first official class vote of Secondary 1—with Shane winning by a landslide alongside Pei Che and Jude to set the early tone for 1 Francis.',
     chapterId: 'evt-2025-02-clc',
     chapterLabel: 'Chapter 02',
+    featuredPhotoSrc: '/assets/aistudio/IMG_0623_24cea790.jpeg',
+    featuredPhotoAlt:
+      'Chairman Shane receiving his Class Leadership Committee Certificate of Appointment with Form Teachers',
+    featuredPhotoClassName: 'object-cover object-top',
   },
   {
     id: 'hof-clc-term2',
@@ -54,6 +61,10 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'Stepped forward mid-year to shoulder class governance and keep 1 Francis united through Term 3 activities, camp, and year-end examinations.',
     chapterId: 'evt-2025-05-clc-candidates',
     chapterLabel: 'Chapter 06',
+    featuredPhotoSrc: '/assets/aistudio/634a7798-e897-44ec-8335-422fb417bebc_304a1a31.jpeg',
+    featuredPhotoAlt:
+      'CLC Candidates slide showing candidates Daryl, Tristan, Ethan Chong, Ignatius, and Ethan James alongside QNA and Voting QR codes',
+    featuredPhotoClassName: 'object-cover object-center',
   },
   {
     id: 'hof-clc-2026',
@@ -66,27 +77,34 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'Led 2 Francis 2026 through Secondary 2 with structured administration, student engagement, and steady leadership toward our final year-end milestones.',
     chapterId: 'evt-2026-01-new-clcs',
     chapterLabel: 'Chapter 24',
+    featuredPhotoSrc: '/assets/aistudio/IMG_1392_98c53ae1.jpeg',
+    featuredPhotoAlt:
+      'Keng Hsiong, Ignatius Loy, and Javier Ho standing in front of the classroom projector screen showing their 2026 Class Leadership Committee nominations',
+    featuredPhotoClassName: 'object-contain',
   },
   {
     id: 'hof-psl-roll',
     category: 'Leadership',
-    era: '5 Feb 2026 · Peer Support',
+    era: '5 February 2026 · Peer Support',
     title: 'Peer Support Leaders (PSLs)',
     honorees: 'Ethan Chong Jin Quan · Zavier Lok Cho Rui',
     summary:
       'Officially appointed on 5 February 2026 to champion peer well-being, look out for classmates, and support juniors across the school community.',
     chapterId: 'evt-2026-04-psl-appointment',
     chapterLabel: 'Chapter 26',
+    featuredPhotoSrc: '/assets/aistudio/IMG_2723_2e294eb9.jpeg',
+    featuredPhotoAlt:
+      'Zavier and Ethan Chong nominated as 2 Francis’s Peer Support Leaders',
+    featuredPhotoClassName: 'object-contain',
   },
   {
-    id: 'hof-cit-roll',
+    id: 'hof-lit-roll',
     category: 'Leadership',
     era: '2025 – 2026 · Councillors',
     title: 'Councillor Cohort',
-    honorees:
-      'Chua Hongxiang · Ethan James Lim · Zhang Haoyuan',
+    honorees: 'Chua Hongxiang · Ethan James Lim · Zhang Haoyuan',
     summary:
-      'Officially became Councillors and took stepping stones towards higher leadership positions after months of being a Leader-In-Training.',
+      'Officially became Councillors and took stepping stones towards higher leadership positions after months of being a Leader-In-Training',
   },
   {
     id: 'hof-subject-reps',
@@ -130,6 +148,10 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'Competed across two spirited days of Secondary 2 Tchoukball Inter-House Games, proving that shared smiles and memories outlast every final scoreboard.',
     chapterId: 'evt-2026-03-tchoukball-day1',
     chapterLabel: 'Chapter 30',
+    featuredPhotoSrc: '/assets/aistudio/IMG_2949_a7c21478.jpeg',
+    featuredPhotoAlt:
+      'Chengxian from Chanel 3 preparing to fire a shot during Tchoukball Inter-House Games Day 1',
+    featuredPhotoClassName: 'object-cover object-center',
   },
   {
     id: 'hof-tchoukball-day2',
@@ -142,6 +164,10 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'Clutched a thrilling 7-5 victory in the Plate Final against Alfano after a dramatic final-minute goal by Hongxiang, securing gold for Chanel 3.',
     chapterId: 'evt-2026-04-tchoukball-day2',
     chapterLabel: 'Chapter 32',
+    featuredPhotoSrc: '/assets/aistudio/IMG_2979_6b2ee719.jpeg',
+    featuredPhotoAlt:
+      'Chanel House teammates from 2 Francis posing with Mrs Wang outside TK Low Hall after Day 2 of the Tchoukball Inter-House Games',
+    featuredPhotoClassName: 'object-cover object-center',
   },
   {
     id: 'hof-kitkat-league',
@@ -153,6 +179,10 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'Fierce lunchtime matchdays, tactical goals by Hongxiang and Javier, and intense table battles across 3 matchdays leading up to the grand Decider.',
     chapterId: 'evt-2026-07-kitkat-league-md1',
     chapterLabel: 'Chapter 45',
+    featuredPhotoSrc: '/assets/aistudio/a174e487-d9c6-4684-b808-8e55bcd115c9_20851070.jpeg',
+    featuredPhotoAlt:
+      'KitKat League Matchday 2 results and standings table showing all four teams tied on 4 points',
+    featuredPhotoClassName: 'object-contain',
   },
   {
     id: 'hof-kitkat-decider',
@@ -175,6 +205,10 @@ export const HONOUR_ENTRIES: HonourEntry[] = [
       'The legendary end-of-season football awards ceremony featuring custom FIFA Ultimate Team XI cards, golden boots, and KitKat chocolate trophies.',
     chapterId: 'evt-2026-10-ballon-dor',
     chapterLabel: 'Chapter 55',
+    featuredPhotoSrc: '/assets/aistudio/IMG_5276_b48dc5f3.jpeg',
+    featuredPhotoAlt:
+      'Ballon D’Or grand prize winner smiling proudly with his KitKat trophy presented by 2F Football Association President Dylan Chai',
+    featuredPhotoClassName: 'object-cover object-center',
   },
 ];
 
@@ -297,6 +331,60 @@ export const LEGENDARY_PEOPLE: LegendaryPerson[] = [
     description:
       'Chengxian started off as a quiet member, but slowly became more comfortable with the community around him. Soon, he became good friends with many people and went out together frequently for lunch or even just for fun. His positivity was felt in the class’s atmosphere, as his jokes would often lighten the mood and make people laugh. His enthusiastic personality made him a Leader-In-Training and also the Basketball Captain, and his athleticism earned him a IHG Gold in Tchoukball. With clutch basketball shots in NSG, Chengxian also became champions in a Batam basketball competition for Singapore, through his determination and hard work for his sports. “Ahmad” was also an iconic figure in 2F, while Chengxian’s Strong friendships and friendly nature secures his spot in the Hall Of Fame.',
   },
+  {
+    id: 'leg-daryl-chan',
+    name: 'Daryl Chan',
+    initials: 'DC',
+    photoSrc: '/assets/aistudio/IMG_6470_42cb946e.jpeg',
+    photoClassName: 'scale-[1.33] object-[50%_51%]',
+    description:
+      'Daryl was a standout student from the very beginning, already earning early "CLC" shouts and making friends from the beginning. In classes, he\'d make jokes and infamously gave Mr Chia his famous line "Daryl Get Out." Throughout these 2 years, he\'s comforted people and gone out of his own way to help others countless times. With funny football moments and nicknames such as “Daryl Nunez” and “Kenny Daryl”, Daryl has gotten a well-deserved spot in the prestigious Hall Of Fame.',
+  },
+  {
+    id: 'leg-zavier-lok',
+    name: 'Zavier Lok',
+    initials: 'ZL',
+    photoSrc: '/assets/aistudio/IMG_6471_f64c46cb.jpeg',
+    photoClassName: '[transform:scale(1.48)_translate(-0.6%,-3.1%)]',
+    description:
+      'Zavier was a great person among the class, frequently hooking up conversations and discussions. Beyond the classroom, he would spend time with many people, and often have a lot of fun together. Soon, his reward for the special memories would come, as he was nominated as 2 Francis\'s Peer Support Leader(PSL). While continuing to grind sports, Yishun Boy Zavier continues to make a strong impact on the class, granting him a spot in the Hall Of Fame.',
+  },
+  {
+    id: 'leg-bryan-zhang',
+    name: 'Bryan Zhang',
+    initials: 'BZ',
+    photoSrc: '/assets/aistudio/IMG_6474_ccaf73fd.jpeg',
+    photoClassName: '[transform:scale(1.44)_translate(0.1%,-0.8%)]',
+    description:
+      'Bryan has always been an enthusiastic person in the class, and that led to many bursts of laughter, especially in the back row. His cheerful personality got him a spot into the Council, as he continues to work as a councillor and lights up people\'s days. The ability to make you forget how bad your day started, while effortlessly lifting up your days is something truly special. With his support for others, ebullient spirit, and love for Tennis, Bryan easily gets into the Hall Of Fame.',
+  },
+  {
+    id: 'leg-clyde-tan',
+    name: 'Clyde Tan',
+    initials: 'CT',
+    photoSrc: '/assets/aistudio/IMG_6477_284e0de8.jpeg',
+    photoClassName: '[transform:scale(1.38)_translate(-2.1%,-3.4%)]',
+    description:
+      'Clyde may not be the loudest or the most popular, but he\'s been helping the class from the very beginning. From the Early Secondary 1 days, to Secondary 2 CNY Preparations, he\'s been there in the background from the very start. Even without getting the credit he deserves, he still carries out his duties flawlessly, such as turning off the 2F projector daily after school throughout this year. Hence, Clyde is inducted into the Hall Of Fame, which is only a small part of the credit he fully deserves.',
+  },
+  {
+    id: 'leg-veyron-go',
+    name: 'Veyron Go',
+    initials: 'VG',
+    photoSrc: '/assets/aistudio/IMG_6475_3550c169.jpeg',
+    photoClassName: '[transform:scale(1.40)_translate(-2.4%,-3.5%)]',
+    description:
+      "Veyron never backs down from football discussions and gives many different jokes during conversations, making him a joy to be around. In classes, the people he sits with are always the loudest, as they talk about the most random things ever. Beyond discussions, Veyron also crushes his Chinese exams and famously got 64(bargaining for 66)/70 in the secondary 1 EYE Chinese exam. Although not many people know him well, Veyron's hardworking and fun personality earns him a spot in the Hall Of Fame.",
+  },
+  {
+    id: 'leg-ethan-james-lim',
+    name: 'Ethan James Lim',
+    initials: 'EL',
+    photoSrc: '/assets/aistudio/IMG_6522_adaa2356.jpeg',
+    photoClassName: '[transform:scale(1.62)_translate(-5.4%,-12.1%)]',
+    description:
+      'Ethan James is a certified cat lover, and often likes to slander ducks in chats. Despite many "femboy" comments here and there, He always carries a huge smile on his face, and never backs down from challenges. His joyous nature has gotten him a spot in the Council, and he has only grown from there. As Ethan/James continues to be a positive influence among the class, he gets the 18th and final spot in the 2 Francis Hall Of Fame.',
+  },
 ];
 
 interface CollectionMeta {
@@ -333,6 +421,7 @@ const ACCENT_STYLES = {
 
 interface HallOfFamePageProps {
   students: MemberProfile[];
+  events?: ChronicleEvent[];
   onBackToOverview: () => void;
   onOpenChapterById: (eventId: string) => void;
   onOpenMembers: () => void;
@@ -340,6 +429,7 @@ interface HallOfFamePageProps {
 
 export function HallOfFamePage({
   students,
+  events = [],
   onBackToOverview,
   onOpenChapterById,
   onOpenMembers,
@@ -372,7 +462,7 @@ export function HallOfFamePage({
         number: '01',
         title: 'Leadership',
         description:
-          'A collection recognising our elected Class Leadership Committees, Peer Support Leaders, Leaders in Tech, and subject ambassadors who guided the class.',
+          'A collection recognising our elected Class Leadership Committees, Peer Support Leaders, Councillors, and subject ambassadors who guided the class.',
         countLabel: `${leadershipCount} Inducted Honours`,
         ctaLabel: 'Explore Leaders',
         accent: 'gold',
@@ -436,6 +526,14 @@ export function HallOfFamePage({
     }
     return HONOUR_ENTRIES.filter((entry) => entry.category === activeCollection);
   }, [activeCollection]);
+
+  const eventsById = useMemo(() => {
+    const map = new Map<string, ChronicleEvent>();
+    for (const evt of events) {
+      map.set(evt.id, evt);
+    }
+    return map;
+  }, [events]);
 
   return (
     <div aria-label="Hall Of Fame Collections" className="pb-16 lg:pb-20">
@@ -647,8 +745,8 @@ export function HallOfFamePage({
           {activeCollection === 'Legendary People' ? (
             <div className="pt-8 space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
-                  {LEGENDARY_PEOPLE.length} legendary classmate profiles reserved for 2 Francis 2026. Portraits and full write-ups are ready to be added.
+                <p className="text-sm text-ink-muted max-w-2xl leading-relaxed whitespace-pre-line">
+                  {'Some Classes remain as memories, but the people behind them make the history worth remembering.\n\nThe Hall of Fame is dedicated to recognising the individuals who have left their mark on 2 Francis.'}
                 </p>
                 <button
                   type="button"
@@ -721,11 +819,24 @@ export function HallOfFamePage({
                   entry.category === 'Leadership' || entry.category === 'Competitions';
                 const topEdge = isGold ? 'border-t-[#E8B949]' : 'border-t-[#6DB5FF]';
                 const honoreeColor = isGold ? 'text-[#E8B949]' : 'text-azure';
+                const linkedChapter = entry.chapterId
+                  ? eventsById.get(entry.chapterId)
+                  : undefined;
+                const fallbackPhoto = linkedChapter?.photos.find(
+                  (p) => p.mediaType !== 'video'
+                );
+                const photoSrc = entry.featuredPhotoSrc ?? fallbackPhoto?.src;
+                const photoAlt =
+                  entry.featuredPhotoAlt ?? fallbackPhoto?.alt ?? entry.title;
+                const photoClassName =
+                  entry.featuredPhotoClassName ?? 'object-cover object-center';
 
                 return (
                   <article
                     key={entry.id}
-                    className={`p-6 bg-limestone/50 border border-hairline border-t-2 ${topEdge} rounded-md flex flex-col justify-between gap-5`}
+                    className={`p-6 bg-limestone/50 border border-hairline border-t-2 ${topEdge} rounded-md flex flex-col gap-5 ${
+                      photoSrc ? 'h-full' : 'self-start'
+                    }`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted tabular-nums">
@@ -748,24 +859,48 @@ export function HallOfFamePage({
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-hairline/80">
-                      {entry.chapterId ? (
+                    <div className="mt-auto space-y-4">
+                      <div className="pt-4 border-t border-hairline/80">
+                        {entry.chapterId ? (
+                          <button
+                            type="button"
+                            onClick={() => onOpenChapterById(entry.chapterId!)}
+                            className="w-full inline-flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                          >
+                            <span>Read {entry.chapterLabel}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={onOpenMembers}
+                            className="w-full inline-flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                          >
+                            <span>View in Members Directory</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                          </button>
+                        )}
+                      </div>
+
+                      {photoSrc && (
                         <button
                           type="button"
-                          onClick={() => onOpenChapterById(entry.chapterId!)}
-                          className="w-full inline-flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                          onClick={
+                            entry.chapterId
+                              ? () => onOpenChapterById(entry.chapterId!)
+                              : onOpenMembers
+                          }
+                          aria-label={`Open ${entry.chapterLabel ?? entry.title}`}
+                          className="group/photo block w-full aspect-[4/3] rounded-sm overflow-hidden border border-hairline/80 bg-paper/75 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lapis"
                         >
-                          <span>Read {entry.chapterLabel}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={onOpenMembers}
-                          className="w-full inline-flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:text-ink transition-colors cursor-pointer"
-                        >
-                          <span>View in Members Directory</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                          <img
+                            src={photoSrc}
+                            alt={photoAlt}
+                            loading={idx < 3 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className={`w-full h-full transition-transform duration-300 group-hover/photo:scale-[1.03] ${photoClassName}`}
+                          />
                         </button>
                       )}
                     </div>

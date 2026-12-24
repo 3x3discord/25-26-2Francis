@@ -227,6 +227,7 @@ export function ChaptersDirectoryPage({
 
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {foldersWithChapters.map(({ folder, chapters }) => {
+            const videoCount = folder.videos?.length ?? 0;
             const plateCount = chapters.reduce(
               (sum, evt) => sum + evt.photos.length,
               0
@@ -238,6 +239,11 @@ export function ChaptersDirectoryPage({
               )
               .join(' · ');
             const hasMore = chapters.length > 2;
+            const videoPreview = (folder.videos ?? [])
+              .slice(0, 2)
+              .map((v) => v.title)
+              .join(' · ');
+            const hasMoreVideos = videoCount > 2;
 
             return (
               <div key={folder.id} className="group flex flex-col">
@@ -260,9 +266,9 @@ export function ChaptersDirectoryPage({
                         <span>Folder {folder.folderNumber}</span>
                       </span>
                       <span className="font-mono text-[11px] text-ink-muted tabular-nums">
-                        {chapters.length}{' '}
-                        {chapters.length === 1 ? 'chapter' : 'chapters'}
-                        {plateCount > 0 ? ` · ${plateCount} plates` : ''}
+                        {videoCount > 0 && chapters.length === 0
+                          ? `${videoCount} ${videoCount === 1 ? 'video' : 'videos'}`
+                          : `${chapters.length} ${chapters.length === 1 ? 'chapter' : 'chapters'}${plateCount > 0 ? ` · ${plateCount} plates` : ''}`}
                       </span>
                     </div>
 
@@ -279,7 +285,9 @@ export function ChaptersDirectoryPage({
                     <span className="font-mono text-[11px] text-ink-muted/85 truncate tabular-nums">
                       {chapters.length > 0
                         ? `${chapterPreview}${hasMore ? ` +${chapters.length - 2} more` : ''}`
-                        : 'Ready for memories'}
+                        : videoCount > 0
+                          ? `${videoPreview}${hasMoreVideos ? ` +${videoCount - 2} more` : ''}`
+                          : 'Ready for memories'}
                     </span>
                     <span className="font-mono text-[11px] text-azure group-hover:underline underline-offset-4 whitespace-nowrap shrink-0">
                       Open Folder →
