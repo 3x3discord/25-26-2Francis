@@ -1,6 +1,13 @@
 import { ChronicleEvent } from '../types/chronicle';
 import { compareChronicleEvents } from './events';
 
+export interface FolderVideo {
+  id: string;
+  title: string;
+  src: string;
+  caption?: string;
+}
+
 export interface ChapterFolder {
   id: string;
   folderNumber: string;
@@ -10,6 +17,8 @@ export interface ChapterFolder {
   chapterIds: string[];
   excludedChapterIds?: string[];
   matchPattern: RegExp;
+  disableAutoMatch?: boolean;
+  videos?: FolderVideo[];
 }
 
 export const CHAPTER_FOLDERS: ChapterFolder[] = [
@@ -134,9 +143,65 @@ export const CHAPTER_FOLDERS: ChapterFolder[] = [
       'evt-2026-08-kitkat-league-md2',
       'evt-2026-08-kitkat-league-md3',
       'evt-2026-08-kitkat-league-decider',
+      'evt-2026-08-cookie-cup-semis',
+      'evt-2026-08-cookie-cup-final',
       'evt-2026-10-ballon-dor',
     ],
     matchPattern: /\b(kitkat\s+league|cookie\s+cup)\b/i,
+  },
+  {
+    id: '2f-countdown',
+    folderNumber: '08',
+    name: '2F Countdown',
+    kicker: 'Final Countdown · Video Collection',
+    description:
+      'A standalone video collection capturing our final countdown together as 2 Francis.',
+    chapterIds: [],
+    disableAutoMatch: true,
+    videos: [
+      {
+        id: 'countdown-video-8-days-iggy',
+        title: '8 Days Left(feat. Iggy)',
+        src: '/assets/aistudio/1c2b8264-fcc5-4f1f-8eb4-3faa35f47bfa_92365f2a.mov',
+      },
+      {
+        id: 'countdown-video-7-days-dylan-teo',
+        title: '7 Days Left(feat. Dylan Teo)',
+        src: '/assets/aistudio/f33f7b82-86d8-4580-9e72-09df4a4acade_7367e817.mp4',
+      },
+      {
+        id: 'countdown-video-5-days-clement-tan',
+        title: '5 Days Left(feat. Mr Clement Tan)',
+        src: '/assets/aistudio/1ec11f16-3cca-447b-bd36-88fe81aaf9b2_61b05c62.mp4',
+      },
+      {
+        id: 'countdown-video-4-days-mr-lee',
+        title: '4 Days Left(feat. Mr Lee)',
+        src: '/assets/aistudio/451407ba-8889-4480-bb90-aad7fc953ece_b7a9d063.mp4',
+      },
+      {
+        id: 'countdown-video-3-days-lim-chengxian',
+        title: '3 Days Left(feat. Lim Chengxian & Godwin)',
+        src: '/assets/aistudio/12ed5293-7875-40c6-bad8-78221254c201_adbab177.mp4',
+      },
+      {
+        id: 'countdown-video-2-days-isaac-lee',
+        title: '2 Days Left(feat. Isaac Lee & Jayden Kuek)',
+        src: '/assets/aistudio/32f00148-ce1f-42a7-b0d6-51627d445eb1_e1bc0afd.mp4',
+      },
+      {
+        id: 'countdown-video-one-more-day-baoyun-daryl',
+        title: 'One More Day(feat. Baoyun & Daryl)',
+        src: '/assets/aistudio/IMG_5354_a09ad845.mp4',
+      },
+      {
+        id: 'countdown-video-thank-you-everything',
+        title:
+          'The Final Countdown(feat. Brayden, Ashton, Baoyun, Dylan Teo, Caleb, Chengxian, Javier & Dylan Chen)',
+        src: '/assets/aistudio/4d9d90e2-ec39-47d3-8ed5-fd2dc99e56ef_d8c8e2bc.mp4',
+      },
+    ],
+    matchPattern: /$^/,
   },
 ];
 
@@ -144,6 +209,10 @@ export function getChaptersForFolder(
   folder: ChapterFolder,
   events: ChronicleEvent[]
 ): ChronicleEvent[] {
+  if (folder.disableAutoMatch) {
+    return [];
+  }
+
   const idSet = new Set(folder.chapterIds);
   const excludedSet = new Set(folder.excludedChapterIds ?? []);
 
