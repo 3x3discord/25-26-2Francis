@@ -683,6 +683,7 @@ export default function App() {
         ) : viewMode === 'hall-of-fame' ? (
           <HallOfFamePage
             students={INITIAL_STUDENTS}
+            events={allEvents}
             onBackToOverview={() => handleSelectNav('home')}
             onOpenChapterById={(id) => setReaderEventId(id)}
             onOpenMembers={() => handleOpenMembersPage('Students')}
@@ -856,6 +857,11 @@ export default function App() {
               Add a Memory
             </button>
           </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6 mt-8 pt-6 border-t border-hairline/70 text-[11px] text-ink-muted/85 leading-relaxed">
+          <p>© 2026 2 Francis. All rights reserved.</p>
+          <p>Official 2026 2 Francis Archive</p>
         </div>
       </footer>
 
